@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Neon Audio Mode for YT",
+  "version": "1.1",
+  "description": "Tắt render hình YouTube, chỉ phát audio. Giao diện Neon tối giản.",
+  "permissions": ["storage", "tabs", "scripting", "sidePanel"],
+  "host_permissions": ["*://*.youtube.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
